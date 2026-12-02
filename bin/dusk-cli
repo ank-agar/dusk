@@ -1,0 +1,5 @@
+#!/bin/bash
+# Send a command to the running Dusk app.
+# Usage: dusk-cli toggle | pause [minutes] | resume | open | preview24
+cmd="$*"
+exec /usr/bin/swift -e "import Foundation; DistributedNotificationCenter.default().postNotificationName(.init(\"io.github.ank-agar.dusk.command\"), object: \"$cmd\", userInfo: nil, deliverImmediately: true); RunLoop.main.run(until: Date().addingTimeInterval(0.2))"
